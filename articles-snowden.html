@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Amnesia — Bombshell Wire Dossier</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #090a0d; color: #f3f4f6; }
+    .font-serif-editorial { font-family: 'Newsreader', Georgia, serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#090a0d] text-gray-100 antialiased selection:bg-red-600/30 selection:text-red-200">
+
+  <!-- Top Reading Progress Bar -->
+  <div id="progressBar" class="fixed top-0 left-0 z-50 h-[3px] w-0 bg-gradient-to-r from-red-600 via-red-500 to-sky-400 transition-all duration-150"></div>
+
+  <!-- Sticky Header -->
+  <header id="top" class="sticky top-0 z-40 border-b border-white/10 bg-[#090a0d]/95 backdrop-blur-md">
+    <div class="mx-auto max-w-4xl px-4 py-3 sm:px-6">
+      <!-- Row 1: Full-Width Brand Link -> index.html -->
+      <div class="flex items-center justify-between gap-3">
+        <a href="index.html" class="group flex items-center gap-3 min-w-0 hover:opacity-95 transition">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-600 text-white font-bold shadow-lg shadow-red-950/60 group-hover:bg-red-500 transition">
+            ⚡
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-bold tracking-wider text-white uppercase group-hover:text-red-400 transition">BOMBSHELL WIRE</div>
+            <div class="font-mono-tech text-[10px] tracking-widest text-gray-400 uppercase">INVESTIGATIVE INTELLIGENCE &amp; DIGITAL ARCHIVES</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Row 2: Site Nav Links (Home, Investigations, Video) + Copy Controls -->
+      <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-2.5">
+        <nav aria-label="Site Navigation" class="flex items-center gap-1.5">
+          <a href="index.html" class="font-mono-tech inline-flex items-center rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-gray-300 hover:border-white/25 hover:bg-white/[0.08] hover:text-white transition">
+            Home
+          </a>
+          <a href="articles.html" class="font-mono-tech inline-flex items-center rounded-md border border-sky-400/30 bg-sky-950/30 px-2.5 py-1 text-[11px] font-medium text-sky-300 hover:border-sky-400/60 hover:bg-sky-900/40 hover:text-white transition">
+            Investigations
+          </a>
+          <a href="media.html" class="font-mono-tech inline-flex items-center rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-gray-300 hover:border-white/25 hover:bg-white/[0.08] hover:text-white transition">
+            Video
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="copyTextBtn" class="font-mono-tech inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] text-gray-200 hover:border-white/25 hover:bg-white/[0.08] transition cursor-pointer">
+            <span>📄</span>
+            <span>Copy Text</span>
+          </button>
+          <button type="button" id="copyHtmlBtn" class="font-mono-tech inline-flex items-center gap-1.5 rounded-md border border-red-500/30 bg-red-950/30 px-2.5 py-1 text-[11px] text-red-200 hover:border-red-400/50 hover:bg-red-900/40 transition cursor-pointer">
+            <span>&lt;/&gt;</span>
+            <span>Copy HTML</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 3: Chapter Pill Navigation -->
+      <nav aria-label="Chapters" class="mt-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-chapter-btn="0" class="chapter-pill font-mono-tech shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer">01. The Whistleblower</button>
+        <button type="button" data-chapter-btn="1" class="chapter-pill font-mono-tech shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer">02. The Locked Vaults</button>
+        <button type="button" data-chapter-btn="2" class="chapter-pill font-mono-tech shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer">03. Digital Amnesia</button>
+        <button type="button" data-chapter-btn="3" class="chapter-pill font-mono-tech shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer">04. Operation Snowchive</button>
+        <button type="button" data-chapter-btn="4" class="chapter-pill font-mono-tech shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer">05. Sources &amp; Grounding</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Article Container -->
+  <main class="mx-auto max-w-3xl px-4 pt-8 pb-14 sm:px-6">
+    <!-- Hero Dossier Header -->
+    <div class="border-b border-white/10 pb-7">
+      <div class="font-mono-tech flex flex-wrap items-center gap-2 text-xs tracking-widest uppercase">
+        <span class="text-red-500">DOSSIER // SURVEILLANCE ARCHIVES</span>
+        <span class="text-gray-600">•</span>
+        <span id="chapterBadge" class="text-sky-400">CHAPTER 1 OF 5 // THE ORIGIN</span>
+      </div>
+
+      <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
+        DIGITAL AMNESIA: How the Snowden Leaks Vanished From the Web—And the Open-Source Rescue Mission Bringing Them Back
+      </h1>
+
+      <p class="font-serif-editorial mt-4 text-lg italic leading-relaxed text-gray-300 sm:text-xl">
+        Viral posts claim the U.S. government is actively scrubbing Edward Snowden’s 2013 NSA files from the internet. The real story is quieter, stranger, and equally alarming: corporate media paywalls, budget cuts, and broken links nearly erased the primary-source receipts of modern history—until an underground tech collective rebuilt the entire archive from scratch.
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+        <div class="flex items-center gap-3">
+          <div class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] font-mono-tech text-xs font-semibold text-white">
+            BW
+          </div>
+          <div>
+            <div class="text-sm font-semibold text-white">By Bombshell Wire Investigative Desk</div>
+            <div class="font-mono-tech text-xs text-gray-400">Published December 2, 2026 • 14 Min Multi-Chapter Read</div>
+          </div>
+        </div>
+        <span class="font-mono-tech rounded border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] tracking-wider text-gray-300 uppercase">
+          VERIFIED ARCHIVE REPORT
+        </span>
+      </div>
+    </div>
+
+    <!-- Chapter 1 -->
+    <section data-chapter-panel="0" class="chapter-panel pt-8 space-y-6">
+      <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        Chapter 1: The Whistleblower &amp; The 2013 Disclosures
+      </h2>
+
+      <div class="rounded-xl border border-white/10 bg-[#111318] p-5">
+        <div class="font-mono-tech text-xs tracking-widest text-sky-400 uppercase mb-3">
+          KEY DOSSIER FACTS // 2012–2013
+        </div>
+        <ul class="space-y-2 text-sm text-gray-200">
+          <li><span class="text-red-500 mr-2">•</span><strong>Role:</strong> Former CIA technician &amp; NSA systems administrator (Dell / Booz Allen Hamilton)</li>
+          <li><span class="text-red-500 mr-2">•</span><strong>Estimated Cache:</strong> 1.5 to 1.7 million classified intelligence files</li>
+          <li><span class="text-red-500 mr-2">•</span><strong>Handover:</strong> May–June 2013 at The Mira Hotel, Hong Kong</li>
+          <li><span class="text-red-500 mr-2">•</span><strong>Current Status:</strong> Granted Russian asylum (2013) &amp; citizenship (2022)</li>
+        </ul>
+      </div>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        To understand why a quiet website launch in late 2026 has reignited fierce debate across social media, you have to return to a cramped hotel room in Hong Kong in the spring of 2013—and the systems administrator who walked out of America’s most secretive intelligence agency with the blueprints of global digital surveillance.
+      </p>
+
+      <h3 class="text-xl font-bold text-white pt-2">Inside the Machine: Hawaii and "Heartbeat"</h3>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Before becoming the most famous whistleblower of the internet era, Edward Joseph Snowden was an insider trusted with root-level access to the United States intelligence apparatus. After serving briefly in the U.S. Army Reserve in 2004, Snowden worked as a security guard at the University of Maryland’s Center for Advanced Study of Language before joining the Central Intelligence Agency (CIA) in 2006 as a systems administrator and telecommunications specialist, eventually serving under diplomatic cover in Geneva, Switzerland.
+      </p>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        By 2009, Snowden transitioned to private defense contracting, working first for Perot Systems and Dell, and later for Booz Allen Hamilton at the National Security Agency’s (NSA) Regional Cryptologic Center in Kunia, Hawaii. According to documented U.S. intelligence assessments and congressional investigations, Snowden began systematically collecting classified documents around April 2012 while employed by Dell.
+      </p>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Rather than relying on exotic Hollywood hacking tools, Snowden leveraged his job as a systems architect. He helped build and maintain an automated internal aggregation platform called "Heartbeat," which indexed and distributed classified intelligence reports across internal networks like NSANet and the Joint Worldwide Intelligence Communications System (JWICS). In early 2013, Snowden took a position as an infrastructure analyst at Booz Allen Hamilton specifically because it gave him broader visibility into the NSA’s global collection architecture. U.S. Defense Department officials later estimated he downloaded between 1.5 million and 1.7 million files onto encrypted drives.
+      </p>
+
+      <h3 class="text-xl font-bold text-white pt-2">The Hong Kong Handover and Global Shockwaves</h3>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        In late 2012 and early 2013, Snowden made encrypted contact with documentary filmmaker Laura Poitras and constitutional lawyer-turned-journalist Glenn Greenwald, while separately sending an encrypted archive labeled "Pandora" (and later "Verax") to Washington Post reporter Barton Gellman.
+      </p>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        On May 20, 2013, Snowden took medical leave from his post in Hawaii and flew to Hong Kong. In early June, inside a room at The Mira Hotel in Kowloon, he handed encrypted drives to Greenwald, Poitras, and The Guardian’s defense correspondent Ewen MacAskill. Days later, on June 5, 2013, The Guardian published its first blockbuster report—revealing a top-secret Foreign Intelligence Surveillance Court (FISC) order compelling Verizon Business Network Services to hand over daily call metadata for millions of Americans.
+      </p>
+
+      <blockquote class="rounded-r-xl border-l-4 border-red-600 bg-[#141115] px-5 py-4">
+        <p class="font-serif-editorial text-lg italic text-gray-100">
+          "I don't want to live in a society that does these sort of things... I do not want to live in a world where everything I do and say is recorded."
+        </p>
+        <footer class="font-mono-tech mt-2 text-xs text-gray-400">
+          — Edward Snowden, June 9, 2013 video interview in Hong Kong
+        </footer>
+      </blockquote>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Over the ensuing months, investigative teams at The Guardian, The Washington Post, Der Spiegel, The New York Times, and ProPublica exposed an unprecedented dragnet of global communications:
+      </p>
+
+      <ul class="space-y-3 font-serif-editorial text-lg leading-relaxed text-gray-200">
+        <li><span class="text-red-500 mr-2">•</span><strong>PRISM (US-984XN):</strong> A Section 702 program enabling the NSA to collect emails, chats, videos, photos, and stored data directly from the servers of major U.S. technology giants including Microsoft, Yahoo, Google, Facebook, PalTalk, YouTube, Skype, AOL, and Apple.</li>
+        <li><span class="text-red-500 mr-2">•</span><strong>XKeyscore:</strong> Described in The Guardian’s July 31, 2013 exposé as the NSA’s "widest-reaching" system, allowing analysts to search vast databases of global emails, browsing histories, and real-time online chats without prior court authorization.</li>
+        <li><span class="text-red-500 mr-2">•</span><strong>Tempora &amp; Upstream Collection:</strong> Joint operations with Britain’s GCHQ tapping high-capacity transatlantic fiber-optic cables carrying global internet traffic.</li>
+        <li><span class="text-red-500 mr-2">•</span><strong>BULLRUN:</strong> Covert efforts to weaken commercial encryption standards and insert backdoors into widely used security protocols.</li>
+      </ul>
+
+      <h3 class="text-xl font-bold text-white pt-2">Stranded in Moscow—And Empty-Handed</h3>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        On June 21, 2013, the U.S. Department of Justice unsealed criminal charges against Snowden under the Espionage Act of 1917 and theft of government property. Two days later, Snowden boarded an Aeroflot flight from Hong Kong to Moscow, intending to transit onward to Latin America via Havana. While he was airborne, the U.S. State Department revoked his passport, stranding him inside the transit zone of Moscow’s Sheremetyevo International Airport for 39 days.
+      </p>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        On August 1, 2013, Russia granted Snowden temporary asylum, followed later by permanent residency and, in September 2022, Russian citizenship. Crucially, Snowden has consistently maintained—and investigative journalists have corroborated—that he destroyed all copies of the classified files in his possession before leaving Hong Kong so they could never be seized or leveraged by Russian or Chinese intelligence services. From June 2013 onward, Snowden no longer controlled what was published. The fate of the archive rested entirely in the hands of journalists.
+      </p>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section data-chapter-panel="1" class="chapter-panel hidden pt-8 space-y-6">
+      <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        Chapter 2: The Locked Vaults — What Happened to 'All the Other Stuff'
+      </h2>
+
+      <div class="rounded-xl border border-white/10 bg-[#111318] p-5">
+        <div class="font-mono-tech text-xs tracking-widest text-sky-400 uppercase mb-4">
+          BY THE NUMBERS // PUBLISHED VS. WITHHELD
+        </div>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="rounded-lg border border-white/10 bg-[#0c0e12] p-4">
+            <div class="font-mono-tech text-2xl font-bold text-white">~1.5M</div>
+            <div class="mt-1 text-xs text-gray-400">Estimated total files taken from NSA networks</div>
+          </div>
+          <div class="rounded-lg border border-white/10 bg-[#0c0e12] p-4">
+            <div class="font-mono-tech text-2xl font-bold text-sky-400">813</div>
+            <div class="mt-1 text-xs text-gray-400">Primary intelligence documents ever published</div>
+          </div>
+          <div class="rounded-lg border border-white/10 bg-[#0c0e12] p-4">
+            <div class="font-mono-tech text-2xl font-bold text-emerald-400">2,142</div>
+            <div class="mt-1 text-xs text-gray-400">Internal SIDtoday newsletters released</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        One of the most persistent misconceptions circulating on X and fringe forums is that Edward Snowden dumped 1.5 million secret files onto the public internet—or that hundreds of thousands of unseen smoking-gun documents are suddenly being leaked today. In reality, more than 99% of the Snowden archive has never been published, and likely never will be.
+      </p>
+
+      <h3 class="text-xl font-bold text-white pt-2">Journalism vs. Raw Data Dumps</h3>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Unlike WikiLeaks’ 2010–2011 cables releases, which eventually saw unredacted diplomatic cables dumped online in bulk, Snowden explicitly rejected an indiscriminate dump. When he handed the encrypted drives to Glenn Greenwald and Laura Poitras in Hong Kong, he stipulated a strict journalistic condition: every document had to be vetted by experienced reporters and editors before publication.
+      </p>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Why were roughly 1.49 million files kept locked away? According to detailed archival tracking by intelligence researchers at Electrospaces.net and accounts from the journalists involved, the raw cache included massive sweeps of routine operational data that held zero public-interest value—and posed severe harm if exposed:
+      </p>
+
+      <ul class="space-y-3 font-serif-editorial text-lg leading-relaxed text-gray-200">
+        <li><span class="text-red-500 mr-2">•</span><strong>Military &amp; Troop Operations:</strong> Tactical intelligence reports detailing active military deployments, battlefield communications, and force protection measures.</li>
+        <li><span class="text-red-500 mr-2">•</span><strong>Cyber-Defense Blueprints:</strong> Technical schematics of U.S. government network defenses that, if published raw, would serve as a step-by-step intrusion manual for hostile state hackers.</li>
+        <li><span class="text-red-500 mr-2">•</span><strong>Unredacted Civilian Data:</strong> Raw intercepted communications containing the names, phone numbers, and private correspondence of ordinary citizens swept up in NSA collection.</li>
+        <li><span class="text-red-500 mr-2">•</span><strong>Undercover Personnel:</strong> Names and identities of mid-level analysts, foreign liaison officers, and intelligence assets whose exposure could endanger lives.</li>
+      </ul>
+
+      <h3 class="text-xl font-bold text-white pt-2">Who Holds the Master Copies Today?</h3>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Over the past decade, the custody of the unpublished Snowden archive has been shrouded in intense operational security—and occasional friction among the journalists who held it. As documented in investigative reports on the whereabouts of the Snowden files, only two people initially received complete sets of the documents: Glenn Greenwald and Laura Poitras.
+      </p>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Other newsrooms received carefully curated subsets. The Washington Post’s Barton Gellman received a specific batch of files; The Guardian received a set in Hong Kong (and infamously had its London basement laptops physically destroyed by GCHQ technicians in July 2013, though copies already existed in New York and Brazil); and The New York Times and ProPublica were later granted access to portions of the trove via secure air-gapped rooms.
+      </p>
+
+      <blockquote class="rounded-r-xl border-l-4 border-red-600 bg-[#141115] px-5 py-4">
+        <p class="font-serif-editorial text-lg italic text-gray-100">
+          "Only 813 primary documents—published across 294 distinct news stories—alongside 2,142 editions of the internal NSA newsletter SIDtoday ever reached the public domain."
+        </p>
+      </blockquote>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Even Snowden’s theoretical "dead man’s switch"—a separate, unorganized backup container he had briefly considered as insurance in case he was killed or disappeared—was neutralized. According to Gellman’s reporting, Snowden destroyed the decryption key to that contingency archive once it became clear the journalism was moving forward safely.
+      </p>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        What remained in the public domain was a finite, historically priceless collection: 813 primary NSA, GCHQ, and Five Eyes documents (slides, legal memos, technical diagrams, and orders) plus 2,142 internal SIDtoday newsletters published between 2003 and 2012. Those 2,955 files formed the entirety of the public record—and over the next decade, they slowly began to vanish.
+      </p>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section data-chapter-panel="2" class="chapter-panel hidden pt-8 space-y-6">
+      <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        Chapter 3: Digital Amnesia — Why the Files Are Disappearing Off the Internet
+      </h2>
+
+      <div class="rounded-xl border border-red-500/25 bg-[#141115] p-5 space-y-3">
+        <div class="font-mono-tech text-xs tracking-widest text-red-400 uppercase">
+          FACT CHECK // VIRAL RUMOR VS. REALITY
+        </div>
+        <p class="text-sm text-gray-200">
+          <strong class="text-white">The Viral Claim:</strong> Social media accounts claim the U.S. government is actively scrubbing Snowden documents from U.S. servers in a sweeping censorship operation.
+        </p>
+        <p class="text-sm text-gray-200">
+          <strong class="text-white">The Reality:</strong> There is no evidence of a coordinated government takedown order. Instead, the files have suffered from institutional abandonment and link rot—as newsrooms shut down research archives, erected paywalls, and redesigned websites over 13 years, breaking direct URLs to the original PDFs.
+        </p>
+      </div>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        If you scroll through X in late 2026, you will see breathless posts warning that federal agencies are quietly deleting the Snowden files from the American internet. That narrative spreads fast because it feels plausible—and because when curious readers try searching for specific 2013 NSA slides on Google today, many of the original links return 404 Not Found errors or hit corporate paywalls.
+      </p>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Yet when researchers traced why those files were disappearing, they uncovered a culprit far more mundane than a secret government censorship squad: corporate media neglect, budget cuts, and the relentless decay of the modern web.
+      </p>
+
+      <h3 class="text-xl font-bold text-white pt-2">A Timeline of Abandoned Archives</h3>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Between 2013 and 2016, civil liberties organizations and independent transparency sites worked diligently to catalog every Snowden PDF published by international newspapers. One by one, however, those maintenance efforts stalled:
+      </p>
+
+      <ul class="space-y-3 font-serif-editorial text-lg leading-relaxed text-gray-200">
+        <li><span class="text-red-500 mr-2">•</span><strong>2013 (ACLU):</strong> The American Civil Liberties Union created an early index of published Snowden documents, but stopped updating it before the end of 2013.</li>
+        <li><span class="text-red-500 mr-2">•</span><strong>2016 (EFF &amp; Cryptome):</strong> Both the Electronic Frontier Foundation (EFF) and the long-running transparency repository Cryptome ceased updating their Snowden document lists in 2016.</li>
+        <li><span class="text-red-500 mr-2">•</span><strong>2016–2018 (Canadian Journalists for Free Expression):</strong> CJFE maintained one of the cleanest searchable portals for the Snowden archive, before funding constraints and organizational restructuring left the project frozen in time.</li>
+      </ul>
+
+      <h3 class="text-xl font-bold text-white pt-2">The 2019 Shutdown of The Intercept’s Archive</h3>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        The biggest blow to public access came in March 2019. The Intercept—the digital investigative outlet co-founded by Glenn Greenwald, Laura Poitras, and Jeremy Scahill with backing from eBay founder Pierre Omidyar’s First Look Media—had served as the primary home for the Snowden archive, hosting a dedicated team of researchers who vetted and published batches of the internal SIDtoday newsletter.
+      </p>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Citing budget cuts and shifting editorial priorities, First Look Media abruptly shuttered its internal Snowden archive research team in March 2019, cutting off outside journalists and academic researchers who had been applying for access to the vetted database. On May 29, 2019, The Intercept quietly published its final batch of SIDtoday documents. Following the departures of both Greenwald (October 2020) and Poitras (November 2020) from the outlet, active publication from the Snowden trove effectively ended.
+      </p>
+
+      <h3 class="text-xl font-bold text-white pt-2">Link Rot, Paywalls, and Broken PDFs</h3>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Once active stewardship stopped, technical decay took over. Over a 13-year span, legacy newspapers underwent multiple Content Management System (CMS) migrations, domain restructurings, and aggressive paywall implementations:
+      </p>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Articles published in 2013 by The Washington Post, The New York Times, Der Spiegel, O Globo, and Le Monde routinely embedded primary-source NSA slides using third-party document viewers (such as DocumentCloud) or custom interactive graphics. As those interactive widgets aged out or were stripped during mobile redesigns, the underlying PDFs became orphaned—still technically existing on backup servers or obscure CDNs, but unindexed by search engines and unreachable to everyday readers.
+      </p>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Worse still, dozens of the surviving PDFs were low-resolution, watermarked image scans with no underlying text layer. A journalist searching for a specific NSA program codename or legal citation couldn’t even find it via keyword search. History hadn’t been burned; it had been buried under broken hyperlinks.
+      </p>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section data-chapter-panel="3" class="chapter-panel hidden pt-8 space-y-6">
+      <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        Chapter 4: Operation Snowchive — The November 2026 Rescue Mission
+      </h2>
+
+      <div class="rounded-xl border border-white/10 bg-[#111318] p-5">
+        <div class="font-mono-tech text-xs tracking-widest text-sky-400 uppercase mb-3">
+          ARCHIVE SPECS // LAUNCHED NOVEMBER 19, 2026
+        </div>
+        <ul class="space-y-2 text-sm text-gray-200">
+          <li><span class="text-sky-400 mr-2">•</span><strong>Platform:</strong> snowchive.org by the Libroot collective</li>
+          <li><span class="text-sky-400 mr-2">•</span><strong>Completeness:</strong> 100% of all 813 public primary docs &amp; 2,142 SIDtoday files</li>
+          <li><span class="text-sky-400 mr-2">•</span><strong>OCR Restoration:</strong> Over 90% manually transcribed &amp; hand-corrected</li>
+          <li><span class="text-sky-400 mr-2">•</span><strong>Offline Torrents:</strong> ~18 GB full PDF/image archive; ~58 MB plain-text corpus</li>
+        </ul>
+      </div>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        On November 19, 2026, a privacy-focused, open-source tech group known as the Libroot collective quietly unveiled the antidote to more than a decade of digital decay: Snowchive—a fast, self-contained, censorship-resistant research portal housing every single Snowden document ever released to the public.
+      </p>
+
+      <h3 class="text-xl font-bold text-white pt-2">Tracking Down Every Scattered Receipt</h3>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        As detailed in Electrospaces.net’s technical review of the launch and Libroot’s project documentation, building Snowchive required months of digital forensics. Rather than relying on a single incomplete mirror, the collective cross-referenced every historical index—from Electrospaces’ master catalog to old EFF, CJFE, and Cryptome lists, Wayback Machine snapshots, and international newspaper archives across Europe, South America, and North America.
+      </p>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        The result is the first unified repository to account for all 813 primary documents published across 294 investigative stories, alongside all 2,142 SIDtoday editions. Every document is paired with rich structured metadata: original publication date, breaking news outlet, story title, classification markings, agency origin (NSA, GCHQ, CSE, ASD), and direct links to both the original journalism and archived fallbacks.
+      </p>
+
+      <h3 class="text-xl font-bold text-white pt-2">Manual Transcription: Making Blurry Scans Searchable Again</h3>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        Gathering the files was only half the battle. Many of the 2013 releases were published as rasterized images—fuzzy PowerPoint slides stamped with newspaper watermarks or skewed photocopies of top-secret legal memos. Standard Optical Character Recognition (OCR) software mangled technical acronyms, codenames, and classification headers.
+      </p>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        To solve this, Libroot contributors undertook a massive manual restoration effort, hand-correcting and manually transcribing the text for more than 90% of the entire document collection. For the first time since 2013, a reporter, student, or citizen can type a specific surveillance codename, legal statute, or foreign intelligence partner into a search bar and instantly pull up every matching slide and paragraph across the entire Snowden record.
+      </p>
+
+      <blockquote class="rounded-r-xl border-l-4 border-red-600 bg-[#141115] px-5 py-4">
+        <p class="font-serif-editorial text-lg italic text-gray-100">
+          "Even if snowchive.org were taken offline tomorrow, the entire archive is engineered to survive on personal laptops, seedboxes, and Tor nodes worldwide."
+        </p>
+      </blockquote>
+
+      <h3 class="text-xl font-bold text-white pt-2">Built to Survive: Torrents, Forgejo, and Tor</h3>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        True to its cypherpunk roots, the Libroot collective engineered Snowchive so it cannot suffer the same fate as the corporate media archives that preceded it:
+      </p>
+
+      <ul class="space-y-3 font-serif-editorial text-lg leading-relaxed text-gray-200">
+        <li><span class="text-red-500 mr-2">•</span><strong>Zero Corporate Dependencies:</strong> The site is lightweight, runs cleanly without bloated tracking scripts, and hosts its open-source codebase on independent free-software platforms—specifically Codeberg and Libroot’s self-hosted Forgejo instance—avoiding Microsoft-owned GitHub.</li>
+        <li><span class="text-red-500 mr-2">•</span><strong>One-Click BitTorrent Mirrors:</strong> Recognizing that centralized websites are vulnerable to domain seizures or DDoS attacks, Snowchive provides direct BitTorrent downloads of the entire dataset: an ~18 GB archive containing all original PDFs and high-resolution page images, and a compact ~58 MB archive containing the complete searchable text and JSON/CSV metadata.</li>
+        <li><span class="text-red-500 mr-2">•</span><strong>Tor Hidden Service Access:</strong> Alongside the clearnet domain (snowchive.org), the collective provisioned an onion service so readers in censored jurisdictions can browse and download the archive anonymously.</li>
+      </ul>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        That decentralized launch is precisely what caught the eye of viral X accounts in late November 2026—who mistook a newly resurrected, torrent-backed preservation archive for a brand-new intelligence leak. While the files themselves aren't new, their sudden accessibility is a watershed moment for public accountability: the primary-source receipts of the Snowden disclosures are finally back in the hands of the public, permanently immune to link rot.
+      </p>
+    </section>
+
+    <!-- Chapter 5 -->
+    <section data-chapter-panel="4" class="chapter-panel hidden pt-8 space-y-6">
+      <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        Chapter 5: Primary Sources &amp; Grounding Links
+      </h2>
+
+      <p class="font-serif-editorial text-lg leading-relaxed text-gray-200">
+        At Bombshell Wire, every investigative report is anchored to verifiable primary-source documentation. Readers, researchers, and fellow journalists can independently inspect the Snowden archive, verify the custody timeline, and download the raw datasets using the grounded links below.
+      </p>
+
+      <div class="grid gap-4 pt-2">
+        <a href="https://snowchive.org" target="_blank" rel="noopener noreferrer" class="block rounded-xl border border-white/10 bg-[#111318] p-5 hover:border-sky-400/50 hover:bg-[#141820] transition">
+          <div class="font-mono-tech text-xs tracking-widest text-sky-400 uppercase">PRIMARY ARCHIVE // LIVE DATABASE</div>
+          <div class="font-mono-tech mt-1 text-xs text-gray-400">snowchive.org</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Snowchive — Complete Searchable Snowden Disclosures Repository</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-300">
+            The searchable database launched November 19, 2026, containing all 813 published primary documents, 2,142 SIDtoday newsletters, hand-corrected OCR text, and direct BitTorrent links (~18 GB full archive / ~58 MB text corpus).
+          </p>
+          <div class="font-mono-tech mt-3 text-xs text-sky-400">Visit https://snowchive.org ↗</div>
+        </a>
+
+        <a href="https://libroot.org/projects" target="_blank" rel="noopener noreferrer" class="block rounded-xl border border-white/10 bg-[#111318] p-5 hover:border-sky-400/50 hover:bg-[#141820] transition">
+          <div class="font-mono-tech text-xs tracking-widest text-sky-400 uppercase">TECHNICAL DOCUMENTATION // OPEN SOURCE</div>
+          <div class="font-mono-tech mt-1 text-xs text-gray-400">libroot.org</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Libroot Collective — Projects &amp; Infrastructure Documentation</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-300">
+            Official project overview from the open-source tech collective behind Snowchive, detailing their privacy-first hosting architecture, Codeberg/Forgejo mirrors, and digital preservation methodology.
+          </p>
+          <div class="font-mono-tech mt-3 text-xs text-sky-400">Visit https://libroot.org/projects ↗</div>
+        </a>
+
+        <a href="https://www.electrospaces.net/2026/11/the-libroot-collective-launched-new.html" target="_blank" rel="noopener noreferrer" class="block rounded-xl border border-white/10 bg-[#111318] p-5 hover:border-sky-400/50 hover:bg-[#141820] transition">
+          <div class="font-mono-tech text-xs tracking-widest text-amber-400 uppercase">INDEPENDENT ANALYSIS // NOVEMBER 2026</div>
+          <div class="font-mono-tech mt-1 text-xs text-gray-400">electrospaces.net</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Electrospaces: "The Libroot Collective Launched a New Snowden Archive"</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-300">
+            In-depth verification by signals intelligence historian and researcher Paul Reuvers confirming the completeness of Snowchive’s 813 primary documents and 2,142 SIDtoday editions.
+          </p>
+          <div class="font-mono-tech mt-3 text-xs text-sky-400">Read Verification Report ↗</div>
+        </a>
+
+        <a href="https://www.electrospaces.net/2019/04/the-snowden-files-where-are-they-and.html" target="_blank" rel="noopener noreferrer" class="block rounded-xl border border-white/10 bg-[#111318] p-5 hover:border-sky-400/50 hover:bg-[#141820] transition">
+          <div class="font-mono-tech text-xs tracking-widest text-amber-400 uppercase">ARCHIVE CUSTODY HISTORY // 2019–2020</div>
+          <div class="font-mono-tech mt-1 text-xs text-gray-400">electrospaces.net</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Electrospaces: "The Snowden Files: Where Are They and Who Has Access?"</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-300">
+            Detailed historical breakdown documenting how Glenn Greenwald, Laura Poitras, The Guardian, The Washington Post, and The Intercept managed—and later shuttered—access to the unpublished 1.5 million file cache.
+          </p>
+          <div class="font-mono-tech mt-3 text-xs text-sky-400">Read Custody Breakdown ↗</div>
+        </a>
+
+        <a href="https://www.theguardian.com/world/2013/jul/31/nsa-top-secret-program-xkeyscore" target="_blank" rel="noopener noreferrer" class="block rounded-xl border border-white/10 bg-[#111318] p-5 hover:border-sky-400/50 hover:bg-[#141820] transition">
+          <div class="font-mono-tech text-xs tracking-widest text-rose-400 uppercase">ORIGINAL 2013 REPORTING // THE GUARDIAN</div>
+          <div class="font-mono-tech mt-1 text-xs text-gray-400">theguardian.com</div>
+          <h3 class="mt-2 text-lg font-bold text-white">The Guardian: "XKeyscore: NSA Tool Collects 'Nearly Everything a User Does on the Internet'"</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-300">
+            Glenn Greenwald’s original July 31, 2013 investigative report exposing the NSA’s XKeyscore search system alongside primary training slides leaked by Edward Snowden.
+          </p>
+          <div class="font-mono-tech mt-3 text-xs text-sky-400">Read Original 2013 Exposé ↗</div>
+        </a>
+
+        <a href="https://en.wikipedia.org/wiki/Timeline_of_the_Snowden_disclosures" target="_blank" rel="noopener noreferrer" class="block rounded-xl border border-white/10 bg-[#111318] p-5 hover:border-sky-400/50 hover:bg-[#141820] transition">
+          <div class="font-mono-tech text-xs tracking-widest text-purple-400 uppercase">CHRONOLOGICAL REFERENCE // ENCYCLOPEDIC</div>
+          <div class="font-mono-tech mt-1 text-xs text-gray-400">wikipedia.org</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Timeline of the Snowden Disclosures (2013–Present)</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-300">
+            Comprehensive chronological index of every major NSA, GCHQ, and Five Eyes revelation published between June 2013 and the closure of The Intercept’s archive.
+          </p>
+          <div class="font-mono-tech mt-3 text-xs text-sky-400">View Full Disclosure Timeline ↗</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Previous / Next Chapter Footer -->
+    <div class="mt-12 grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-2">
+      <button type="button" id="prevPageBtn" class="flex flex-col items-start rounded-xl border border-white/10 bg-[#111318] p-4 text-left hover:border-white/25 transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none">
+        <span class="font-mono-tech text-[11px] tracking-widest text-gray-400 uppercase">&lt; PREVIOUS PAGE</span>
+        <span id="prevPageLabel" class="mt-1 text-base font-semibold text-white">Start of Dossier</span>
+      </button>
+
+      <button type="button" id="nextPageBtn" class="flex flex-col items-end rounded-xl border border-red-500/40 bg-red-600 p-4 text-right shadow-lg shadow-red-950/50 hover:bg-red-500 transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none">
+        <span class="font-mono-tech text-[11px] tracking-widest text-red-100 uppercase">NEXT PAGE &gt;</span>
+        <span id="nextPageLabel" class="mt-1 text-base font-semibold text-white">02. The Locked Vaults</span>
+      </button>
+    </div>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#07080b] py-8 text-center">
+    <div class="mx-auto max-w-4xl px-4">
+      <div class="font-mono-tech mb-4 flex flex-wrap items-center justify-center gap-4 text-xs text-gray-300">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <span class="text-gray-600">•</span>
+        <a href="articles.html" class="hover:text-white transition">Investigations</a>
+        <span class="text-gray-600">•</span>
+        <a href="media.html" class="hover:text-white transition">Video</a>
+      </div>
+      <p class="font-mono-tech text-xs text-gray-400">
+        BOMBSHELL WIRE — Independent Digital Journalism &amp; Open-Source Verification.
+      </p>
+      <a href="#top" class="font-mono-tech mt-3 inline-block text-xs text-gray-300 hover:text-white transition">
+        Back to Top ↑
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const chapters = [
+      { title: '01. The Whistleblower', badge: 'CHAPTER 1 OF 5 // THE ORIGIN' },
+      { title: '02. The Locked Vaults', badge: 'CHAPTER 2 OF 5 // EDITORIAL TRIAGE' },
+      { title: '03. Digital Amnesia', badge: 'CHAPTER 3 OF 5 // LINK ROT & ABANDONMENT' },
+      { title: '04. Operation Snowchive', badge: 'CHAPTER 4 OF 5 // THE RESCUE MISSION' },
+      { title: '05. Sources & Grounding', badge: 'CHAPTER 5 OF 5 // VERIFICATION INDEX' }
+    ];
+
+    let activeIndex = 0;
+    const pills = document.querySelectorAll('.chapter-pill');
+    const panels = document.querySelectorAll('.chapter-panel');
+    const badgeEl = document.getElementById('chapterBadge');
+    const prevBtn = document.getElementById('prevPageBtn');
+    const nextBtn = document.getElementById('nextPageBtn');
+    const prevLabel = document.getElementById('prevPageLabel');
+    const nextLabel = document.getElementById('nextPageLabel');
+    const progressBar = document.getElementById('progressBar');
+
+    function renderChapter(index, scrollTop = false) {
+      activeIndex = Math.max(0, Math.min(chapters.length - 1, index));
+
+      panels.forEach((panel, i) => {
+        panel.classList.toggle('hidden', i !== activeIndex);
+      });
+
+      pills.forEach((pill, i) => {
+        const isActive = i === activeIndex;
+        pill.className = isActive
+          ? 'chapter-pill font-mono-tech shrink-0 rounded-full bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-md shadow-red-950/60 transition cursor-pointer'
+          : 'chapter-pill font-mono-tech shrink-0 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-white/25 hover:text-white transition cursor-pointer';
+      });
+
+      badgeEl.textContent = chapters[activeIndex].badge;
+
+      if (activeIndex === 0) {
+        prevBtn.disabled = true;
+        prevLabel.textContent = 'Start of Dossier';
+      } else {
+        prevBtn.disabled = false;
+        prevLabel.textContent = chapters[activeIndex - 1].title;
+      }
+
+      if (activeIndex === chapters.length - 1) {
+        nextBtn.disabled = true;
+        nextLabel.textContent = 'End of Dossier';
+      } else {
+        nextBtn.disabled = false;
+        nextLabel.textContent = chapters[activeIndex + 1].title;
+      }
+
+      const pct = ((activeIndex + 1) / chapters.length) * 100;
+      progressBar.style.width = pct + '%';
+
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    pills.forEach((pill, idx) => {
+      pill.addEventListener('click', () => renderChapter(idx, true));
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (activeIndex > 0) renderChapter(activeIndex - 1, true);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (activeIndex < chapters.length - 1) renderChapter(activeIndex + 1, true);
+    });
+
+    function fallbackCopy(text, button, originalLabel) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        button.lastElementChild.textContent = 'Copied!';
+      } catch (_) {
+        button.lastElementChild.textContent = 'Copy Failed';
+      }
+      document.body.removeChild(ta);
+      setTimeout(() => { button.lastElementChild.textContent = originalLabel; }, 1600);
+    }
+
+    async function copyPayload(text, button, originalLabel) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          button.lastElementChild.textContent = 'Copied!';
+          setTimeout(() => { button.lastElementChild.textContent = originalLabel; }, 1600);
+          return;
+        }
+      } catch (_) {}
+      fallbackCopy(text, button, originalLabel);
+    }
+
+    const copyTextBtn = document.getElementById('copyTextBtn');
+    const copyHtmlBtn = document.getElementById('copyHtmlBtn');
+
+    copyTextBtn.addEventListener('click', () => {
+      const currentPanel = document.querySelector(`.chapter-panel[data-chapter-panel="${activeIndex}"]`);
+      copyPayload(currentPanel ? currentPanel.innerText.trim() : '', copyTextBtn, 'Copy Text');
+    });
+
+    copyHtmlBtn.addEventListener('click', () => {
+      const currentPanel = document.querySelector(`.chapter-panel[data-chapter-panel="${activeIndex}"]`);
+      copyPayload(currentPanel ? currentPanel.outerHTML.trim() : '', copyHtmlBtn, 'Copy HTML');
+    });
+
+    renderChapter(0, false);
+  </script>
+</body>
+</html>
